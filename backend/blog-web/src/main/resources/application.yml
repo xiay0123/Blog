@@ -1,0 +1,19 @@
+# 应用服务 WEB 访问端口
+server:
+  port: 9100
+# 应用名称
+app:
+  name: blog-web
+# 企业级项目开发中，一般项目默认会激活 dev 环境
+spring:
+  profiles:
+    active: dev
+jwt:
+  # token 过期时间（单位：分钟） 24*60
+  tokenExpireTime: 1440
+  # token 请求头中的 key 值
+  tokenHeaderKey: Authorization
+  # token 请求头中的 value 值前缀
+  tokenPrefix: Bearer
+# 奶思猫 API 密钥(替换为你自己的)
+api-key: d2751a2f6d7d9336

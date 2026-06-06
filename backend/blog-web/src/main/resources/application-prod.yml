@@ -1,0 +1,43 @@
+# 数据库连接信息
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://172.17.0.1:3306/weblog?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&zeroDateTimeBehavior=convertToNull
+    username: root
+    password: 520131XiaYu@
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: Weblog-HikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+  servlet:
+    multipart:
+      max-file-size: 10MB # 限制单个上传文件的最大大小为 10MB。如果上传的文件大小超过这个值，将会被拒绝上传。
+      max-request-size: 10MB # 限制整个上传请求的最大大小为 10MB。这包括所有上传文件的大小之和。如果请求总大小超过这个值，将会被拒绝。
+#=================================================================
+# log 日志
+#=================================================================
+logging:
+  config: classpath:logback-weblog.xml
+jwt:
+  # 签发人
+  issuer: xiay
+  # 秘钥
+  secret: hgDk3182w1VwsqwtohRWsFbcYRzkoPni0QPu9eq/SWodi0k8FOuEn1gD5mmp2tzG+6sGjOVZYrhjbH88eOJBTA==
+#=================================================================
+# minio
+#=================================================================
+minio:
+  endpoint: https://img.xiay0123.xyz
+  accessKey: xiay
+  secretKey: 520131@xiay
+  bucketName: weblog
+#=================================================================
+# Lucene 全文检索
+#=================================================================
+lucene:
+  indexDir: /app/weblog/lucene-index # lucene 索引存放的位置

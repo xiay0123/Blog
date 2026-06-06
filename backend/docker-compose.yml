@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    hostname: minio
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      MINIO_ROOT_USER: xiay
+      MINIO_ROOT_PASSWORD: "520131@xiay"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - "E:/docker/minio/data:/data"
+    command: server /data --console-address ":9001"
+    networks:
+      - my-network
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # 初始化 MinIO：创建 bucket 并设置公开访问策略
+  minio-init:
+    image: minio/mc:latest
+    container_name: minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+        mc alias set myminio http://minio:9000 xiay 520131@xiay;
+        mc mb --ignore-existing myminio/weblog;
+        mc anonymous set download myminio/weblog;
+        echo 'MinIO 初始化完成: bucket=weblog, 策略=public-read';
+      "
+    networks:
+      - my-network
+
+networks:
+  my-network:
+    driver: bridge
